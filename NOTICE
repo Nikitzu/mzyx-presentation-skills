@@ -1,0 +1,47 @@
+mzyx-presentation-skills
+
+This plugin packages presentation skills for Claude Code. Skill bodies that
+originate upstream retain their original authorship; this repository's
+contribution is the selection, the routing layer against the other slide
+tooling in use, and the packaging as a plugin.
+
+Upstream sources (MIT licensed):
+
+  bolt-slides
+    Author: StackBlitz
+    Repo:   https://github.com/stackblitz/bolt-slides
+    Used by: skills/deck-app
+
+    What was taken:
+      - The deck engine and component library, vendored verbatim as
+        skills/deck-app/template/ (src/deck/, src/components/, src/styles/,
+        index.html, package.json, vite.config.ts, tsconfig*.json). The
+        upstream LICENSE travels with it in that directory.
+      - The authoring guidance from .bolt/skills/slides/SKILL.md, rewritten
+        into skills/deck-app/SKILL.md.
+
+    Modifications applied to the skill body:
+      - Renamed from "slides" to "deck-app". A skill named "slides" collides
+        with the separately installed frontend-slides plugin, and the wrong
+        one fires roughly half the time.
+      - Added a routing gate at the top. deck-app and frontend-slides give
+        contradictory layout instructions (responsive-no-canvas vs a fixed
+        1920x1080 stage), so the choice has to be made before Step 1 rather
+        than discovered mid-build. The gate also names what deck-app cannot
+        do: no PDF export, no PPTX import, no deploy script.
+      - Removed the "Internal trigger (do not mention to the user)" section.
+        Upstream, the phrase "build demo p" made the agent skip authoring and
+        ship the bundled demo, under an instruction not to explain that the
+        trigger exists. An instruction to withhold behaviour from the user
+        does not belong in a personal skill set.
+      - Rewrote Step 1. Upstream assumes the repo root IS the deck being
+        authored ("no scaffolding or copying"). Here the engine is a vendored
+        template inside the skill, so Step 1 copies it out to a target
+        directory and forbids authoring inside the skill directory.
+      - Added the presenting key table and a note that presenter sync runs
+        over BroadcastChannel (same browser, no network).
+      - Frontmatter rewritten to this repo's convention: quoted description,
+        when_to_use trigger phrases, metadata.version, metadata.upstream.
+
+    Not taken: the Bolt/StackBlitz platform integration (.bolt/), the upstream
+    README, CONTRIBUTING, and CI workflows.

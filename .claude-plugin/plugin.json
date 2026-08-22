@@ -1,0 +1,20 @@
+{
+  "name": "mzyx-presentation-skills",
+  "description": "Presentation skill set: build a deck that is a real, responsive web app — live data, interactive components, presenter mode — rather than a static slide file.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Nikitzu",
+    "email": "nikita.zhuykov@proton.me"
+  },
+  "homepage": "https://github.com/Nikitzu/mzyx-presentation-skills",
+  "repository": "https://github.com/Nikitzu/mzyx-presentation-skills",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "presentations",
+    "slides",
+    "deck",
+    "react",
+    "design"
+  ]
+}
