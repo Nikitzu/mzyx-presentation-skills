@@ -24,7 +24,8 @@ reflows to any screen. Fetch live data, mount a 3D scene, embed the actual produ
 
 The engine is vendored at `skills/deck-app/template/` and copied into the target
 directory at build time. 25+ components (`Cover`, `Contrast`, `Bento`, `BigNumber`,
-`Globe`, `BrowserFrame`, `Comparison`, `Timeline`, charts), themed from one `:root`
+`Globe`, `BrowserFrame`, `Comparison`, `Timeline`, charts, and `Diagram` for
+animated diagrams that step with the click-builds), themed from one `:root`
 token block. Two runtime dependencies, no network calls.
 
 ## Routing: deck-app vs frontend-slides

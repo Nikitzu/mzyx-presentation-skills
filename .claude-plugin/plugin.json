@@ -1,7 +1,7 @@
 {
   "name": "mzyx-presentation-skills",
   "description": "Presentation skill set: build a deck that is a real, responsive web app — live data, interactive components, presenter mode — rather than a static slide file.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Nikitzu",
     "email": "nikita.zhuykov@proton.me"

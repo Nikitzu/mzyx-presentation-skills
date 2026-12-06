@@ -29,6 +29,7 @@ import Contrast from './components/Contrast';
 import Chat from './components/Chat';
 import Table from './components/Table';
 import Globe from './components/Globe';
+import Diagram from './components/Diagram';
 
 /* ══════════════════════════════════════════════════════════════════════
    ⚠️  THROWAWAY DEMO showing every component. DELETE these slides and AUTHOR
@@ -303,6 +304,52 @@ export default function App() {
       />
 
       {/* Chat */}
+      <Slide
+        center
+        nav="The loop"
+        notes="Click once per stage. The dot keeps moving: the loop runs on its own. The last click closes it."
+      >
+        <h2 className="headline" style={{ marginInline: 'auto', marginBottom: 'clamp(20px,4vh,40px)' }}>
+          Every answer feeds the next question.
+        </h2>
+        <Diagram
+          title="From event to answer"
+          desc="Events flow through the pipeline into the model and out to a dashboard; feedback from the dashboard returns to the sources."
+          width={860}
+          height={300}
+          flow="M100 120 H760"
+          narrow={{
+            width: 360,
+            height: 420,
+            flow: 'M120 40 V340',
+            nodes: [
+              { id: 'sources', x: 40, y: 10, w: 160, h: 60, label: 'Sources', sub: 'events, tables' },
+              { id: 'pipeline', x: 40, y: 120, w: 160, h: 60, label: 'Pipeline', sub: 'cleaned, joined', at: 1, activeAt: [1] },
+              { id: 'model', x: 40, y: 230, w: 160, h: 60, label: 'Model', sub: 'metric graph', at: 2, activeAt: [2], focal: true },
+              { id: 'answer', x: 40, y: 340, w: 160, h: 60, label: 'Answer', sub: 'in plain English', at: 3, activeAt: [3] },
+            ],
+            edges: [
+              { d: 'M120 70 V120', at: 1 },
+              { d: 'M120 180 V230', at: 2, focal: true },
+              { d: 'M120 290 V340', at: 3 },
+              { d: 'M200 370 H272 Q280 370 280 362 V48 Q280 40 272 40 H200', at: 4, dashed: true, label: 'feedback', lx: 316, ly: 210 },
+            ],
+          }}
+          nodes={[
+            { id: 'sources', x: 20, y: 90, w: 160, h: 60, label: 'Sources', sub: 'events, tables' },
+            { id: 'pipeline', x: 240, y: 90, w: 160, h: 60, label: 'Pipeline', sub: 'cleaned, joined', at: 1, activeAt: [1] },
+            { id: 'model', x: 460, y: 90, w: 160, h: 60, label: 'Model', sub: 'metric graph', at: 2, activeAt: [2], focal: true },
+            { id: 'answer', x: 680, y: 90, w: 160, h: 60, label: 'Answer', sub: 'in plain English', at: 3, activeAt: [3] },
+          ]}
+          edges={[
+            { d: 'M180 120 H240', at: 1 },
+            { d: 'M400 120 H460', at: 2, focal: true },
+            { d: 'M620 120 H680', at: 3 },
+            { d: 'M760 150 V236 Q760 244 752 244 H108 Q100 244 100 236 V150', at: 4, dashed: true, label: 'feedback', lx: 430, ly: 270 },
+          ]}
+        />
+      </Slide>
+
       <Chat
         nav="Ask anything"
         notes="Click through the exchange one message at a time — pause after the answer lands."

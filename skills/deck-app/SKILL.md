@@ -4,7 +4,7 @@ description: "Builds a presentation as a real, responsive web app — every slid
 when_to_use: "build a deck, make a presentation, pitch deck, slides with live data, interactive deck, demo the product inside the slides, deck I can share as a link, responsive slides"
 
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   upstream: "https://github.com/stackblitz/bolt-slides"
 ---
 
@@ -106,7 +106,7 @@ src/deck/   Deck Slide Build Reveal DeckContext useInView icons Annotator   ← 
 src/components/  Cover BigNumber Contrast Chat Bento Split StatGrid Section
                 Quote Pricing Steps Agenda Team Globe Table
                 CountUp TiltCard Marquee VisualDashboard Accordion Comparison
-                Tabs Timeline CodeWindow BrowserFrame SpotlightCard Charts
+                Tabs Timeline CodeWindow BrowserFrame SpotlightCard Charts Diagram
 ```
 
 Verify the dock, thumbnail rail, and click-builds work, then delete the starter slides
@@ -174,6 +174,8 @@ Compose slides in `App.tsx`. The building blocks:
 - **`<BrowserFrame>`** — browser chrome around a screenshot / full-bleed app mock
   (fill it edge-to-edge — a real-looking app screen, not a floating card).
 - **`<SpotlightCard>`** — card with a cursor-follow accent glow.
+- **`<Diagram>`**: an SVG diagram that steps with the click-builds: nodes pop, edges
+  draw in, the current node fills, one optional flow dot. See *Diagrams that move*.
 - **Charts** — `<BarChart>` / `<LineChart>` / `<DonutChart>`, all draw-in on view.
 - **Atoms** (CSS classes): `.display .headline .lead .subhead .kicker .figure
   .accent-text .rule`. All fluid (`clamp()`).
@@ -272,6 +274,68 @@ slide**, never a circus. All honors `prefers-reduced-motion`.
 
 ---
 
+## Diagrams that move
+
+A diagram earns its slide only when the audience would learn more from it than from one
+sentence or a table. When it does, build it with **`<Diagram>`** and let the click-builds
+tell it in beats, the way a speaker would draw it on a whiteboard.
+
+```tsx
+<Slide center nav="The loop" notes="One click per stage.">
+  <h2 className="headline" style={{ marginInline: 'auto' }}>Every answer feeds the next question.</h2>
+  <Diagram
+    title="From event to answer"
+    desc="Events flow through the pipeline into the model and out as an answer."
+    width={860} height={300}
+    flow="M100 120 H760"
+    nodes={[
+      { id: 'src', x: 20, y: 90, w: 160, h: 60, label: 'Sources', sub: 'events, tables' },
+      { id: 'model', x: 240, y: 90, w: 160, h: 60, label: 'Model', at: 1, activeAt: [1], focal: true },
+    ]}
+    edges={[{ d: 'M180 120 H240', at: 1, focal: true }]}
+    narrow={{ width: 360, height: 220, nodes: [/* stacked */], edges: [/* vertical */] }}
+  />
+</Slide>
+```
+
+- **`at`** on a node or edge: it appears on that click. Edges draw themselves in, nodes
+  pop in. **`activeAt`** fills a node on the clicks where the narration is about it.
+- **`focal`**: the accent outline. One node, two at most. If you want to accent four,
+  you have not decided what matters yet.
+- **`flow`**: one dot that keeps circling a path, for something that runs on its own.
+  One per diagram, never on a static process.
+- **`narrow`**: a second layout for phones (below 700px). A row of four boxes is
+  unreadable on a phone; stack it vertically instead of letting it shrink.
+- **`title` / `desc`**: the accessible name and one sentence on what the diagram says.
+
+Rules that keep diagrams from looking generated:
+
+- **Complete at rest.** Thumbnails, grid view and reduced motion show the whole diagram.
+  Motion only reveals, in order, what is already there; it never carries meaning alone.
+- **Motion means something.** Draw is a connection, pop is existence, fill is "we are
+  here", the flow dot is "this keeps running". No bounce, glow, zoom or particles.
+- **One beat per click, at most eight.** Mirror the speaker notes: if the notes say
+  three things, the diagram has three builds.
+- **Budget:** at most 9 nodes and 12 edges. Past that it is two slides: an overview and
+  a detail.
+- **Right angles.** Connectors run horizontal and vertical with small rounded corners
+  (`Q` with an 8px radius). No diagonals, no two lines sharing a stroke, no line passing
+  behind a box it does not connect to. A dashed line is a return, optional or async path.
+- **Delete first.** Two nodes that always travel together are one node. An arrow the
+  layout already implies goes. Labels name things; the speaker notes explain them.
+- **Same skin as the deck.** `<Diagram>` reads `--fg`, `--bg`, `--fg-muted` and
+  `--primary`; never hard-code colors inside it.
+
+### Check it by looking
+
+Step through every build of every diagram slide, wide and narrow, and look at the
+screenshots, not the code. If Playwright is available, capture each state; otherwise use
+the browser at full width and at 390px. Name at least one defect before you call it
+done: clipped or overlapping labels, a line ending in empty space, uneven gaps between
+peers, a dense cluster beside an empty band, text too small at phone width.
+
+---
+
 ## Extend the system — invent new slides, components & visuals
 
 The kit is a **floor, not a ceiling.** The bundled components cover a lot — but author
@@ -336,4 +400,8 @@ Annotations and edited notes persist in `localStorage`.
 - [ ] **Responsive:** looks right narrow and wide — sections stack, nothing clips or
       needs scrolling. Builds reveal in the intended order.
 - [ ] Motion is restrained; reduced-motion respected.
+- [ ] **Diagrams:** each one is complete at rest, within budget (9 nodes, 12 edges, one
+      focal), right-angle connectors only, one build per spoken beat, and a `narrow`
+      layout when a row would shrink below readable on a phone. Every build state was
+      looked at, wide and narrow.
 - [ ] `npm install && npm run dev` runs with no console errors; `npm run build` passes.
